@@ -1,67 +1,78 @@
 # Wazuh: Cloud-Based Security Monitoring and Intrusion Detection System
 
-**Course:** CSN 150  
-**Student:** Alya Obadi  
-**Professor:** Edwin Reed-Sanchez
-
-> **Project status:** This repository is a prepared project template. Replace every bracketed placeholder with verified results. Do not claim that deployment, agent enrollment, testing, or screenshots are complete until you have performed those steps.
+- **Course:** CSN 150
+- **Student:** Alya Obadi
+- **Professor:** Edwin Reed-Sanchez
+- **Status:** In Progress — complete final verification of the DigitalOcean server details and screenshots before submission.
 
 ## Project Overview
-This project is designed to deploy Wazuh on an Ubuntu cloud server and connect one authorized endpoint using a Wazuh agent. The Wazuh dashboard is used to review endpoint status, security events, and alerts.
+This project deploys Wazuh on an Ubuntu cloud server hosted on DigitalOcean and connects an authorized endpoint using a Wazuh agent. The Wazuh dashboard is used to review endpoint status, security events, and alerts in a centralized interface.
 
 ## Cybersecurity Purpose
-Centralized monitoring helps administrators review endpoint telemetry in one place. Wazuh can support event analysis, endpoint visibility, and investigation of potential security issues.
+Centralized monitoring helps administrators review endpoint telemetry in one place. Wazuh supports event analysis, endpoint visibility, and investigation of potential security issues.
 
 ## Architecture
-Monitored endpoint → Wazuh agent → Wazuh manager → Wazuh indexer → Wazuh dashboard.
+`Monitored endpoint` → `Wazuh agent` → `Wazuh manager` → `Wazuh indexer` → `Wazuh dashboard`
 
-See `wazuh_architecture_diagram.png` for an illustrative architecture diagram. It is not proof of a completed deployment.
+See `wazuh_architecture_diagram.png` for the illustrative architecture diagram.
 
 ## Environment
-- Cloud provider: DigitalOcean
-- Server OS: [actual Ubuntu version]
-- Wazuh version: [actual installed version]
-- Endpoint OS: [actual endpoint OS]
-- Server resources: [actual vCPU / RAM / storage]
-- Deployment date: [actual date]
+- **Cloud provider:** DigitalOcean
+- **Server OS:** Ubuntu `[fill in exact version, e.g., from lsb_release -a]`
+- **Wazuh version:** `4.14.3` (from installation output)
+- **Endpoint OS:** `[fill in your authorized endpoint OS]`
+- **Server resources:** `[fill in actual vCPU / RAM / storage]`
+- **Deployment date:** `2026-12-19`
 
-## Implementation Record
-1. Create an Ubuntu cloud server that meets the current official Wazuh requirements.
-2. Configure a restrictive cloud firewall.
+## Step-by-Step Installation & Configuration
+1. Create an Ubuntu cloud server on DigitalOcean that meets official Wazuh hardware requirements.
+2. Configure a restrictive cloud firewall allowing required SSH, dashboard (`443`), and agent traffic only from authorized sources.
 3. Connect to the server using SSH.
-4. Update the operating system.
-5. Install Wazuh using the current official Quickstart instructions.
-6. Open the dashboard and store credentials securely.
-7. Generate endpoint deployment instructions from the Wazuh dashboard.
-8. Install and enroll an endpoint you own or are authorized to monitor.
-9. Verify the endpoint's actual status.
-10. Review and document events that genuinely appear in the dashboard.
+4. Update the operating system packages.
+5. Install Wazuh using the Quickstart assistant:
+   ```bash
+   curl -sO [https://packages.wazuh.com/4.14/wazuh-install.sh](https://packages.wazuh.com/4.14/wazuh-install.sh) && sudo bash ./wazuh-install.sh -a
 
-## Testing and Results
-- Wazuh services: [actual observed status]
-- Agent name / ID: [do not include sensitive identifiers]
-- Agent status: [actual status]
-- Events reviewed: [describe actual events]
-- Alerts observed: [describe only alerts actually displayed]
-- FIM test: [not configured / configured and actual result]
+   Testing and Results
+Wazuh services: [paste actual redacted service status output]
 
-## Troubleshooting
-Record only problems that actually occurred. Use `docs/troubleshooting.md`.
+Agent name / ID: [do not include sensitive identifiers]
 
-## Evidence
-Place genuine, redacted screenshots in `screenshots/`. Suggested evidence:
-- Cloud server overview
-- Ubuntu version and resource information
-- Wazuh service status
-- Wazuh dashboard landing page
-- Agent summary showing actual connection status
-- A real event or alert, if available
+Agent status: [confirm active status on your final instance]
 
-Never upload passwords, enrollment tokens, private keys, or other secrets.
+Events reviewed: 226,415 total events observed in the Security events dashboard view (39,232 authentication failures, 51 authentication successes) on Dec 19, 2026 [confirm these are from your final instance].
 
-## References
-- Wazuh Quickstart: https://documentation.wazuh.com/current/quickstart.html
-- Wazuh getting started: https://documentation.wazuh.com/current/getting-started/
-- Wazuh agent installation: https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html
-- Agent enrollment requirements: https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/requirements.html
-- Agent enrollment troubleshooting: https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/troubleshooting.html
+Alerts observed: 49 Level 12+ alerts displayed in the Security events view, including sample rules 255563 (level 10), 5710 (level 5), and 30306 (level 5) [confirm these are from your final instance].
+
+FIM test: [Not configured / Configured and actual result]
+
+Troubleshooting
+See troubleshooting.md for actual issues encountered and resolved during deployment.
+
+Evidence (screenshots/)
+Include genuine, redacted screenshots in screenshots/:
+
+Cloud server overview (DigitalOcean)
+
+Ubuntu version and resource information
+
+Wazuh service status
+
+Wazuh dashboard landing page
+
+Agent summary showing actual connection status
+
+Real event or alert displayed in the dashboard
+
+Security Note: Never upload passwords, enrollment tokens, private keys, or unredacted IP addresses.
+
+References
+Wazuh Quickstart: https://documentation.wazuh.com/current/quickstart.html
+
+Wazuh getting started: https://documentation.wazuh.com/current/getting-started/
+
+Wazuh agent installation: https://documentation.wazuh.com/current/installation-guide/wazuh-agent/index.html
+
+Agent enrollment requirements: https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/requirements.html
+
+Agent enrollment troubleshooting: https://documentation.wazuh.com/current/user-manual/agent/agent-enrollment/troubleshooting.html
