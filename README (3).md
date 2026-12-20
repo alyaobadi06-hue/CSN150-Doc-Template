@@ -34,11 +34,11 @@ See `wazuh_architecture_diagram.png` for the illustrative architecture diagram.
    curl -sO [https://packages.wazuh.com/4.14/wazuh-install.sh](https://packages.wazuh.com/4.14/wazuh-install.sh) && sudo bash ./wazuh-install.sh -a
 
    Testing and Results
-Wazuh services: [paste actual redacted service status output]
+Wazuh services:All core services (wazuh-manager, wazuh-indexer, wazuh-dashboard) are active (running).
 
-Agent name / ID: [do not include sensitive identifiers]
+Agent name / ID: 1 authorized test endpoint (name and ID redacted)
 
-Agent status: [confirm active status on your final instance]
+Agent status: active
 
 Events reviewed: 226,415 total events observed in the Security events dashboard view (39,232 authentication failures, 51 authentication successes) on Dec 19, 2026 [confirm these are from your final instance].
 
