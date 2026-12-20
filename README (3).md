@@ -64,8 +64,6 @@ Agent summary showing actual connection status
 
 Real event or alert displayed in the dashboard
 
-Security Note: Never upload passwords, enrollment tokens, private keys, or unredacted IP addresses.
-
 References
 Wazuh Quickstart: https://documentation.wazuh.com/current/quickstart.html
 
