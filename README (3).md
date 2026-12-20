@@ -42,7 +42,7 @@ Agent status: active
 
 Events reviewed: 226,415 total events observed in the Security events dashboard view (39,232 authentication failures, 51 authentication successes) on Dec 19, 2026 [confirm these are from your final instance].
 
-Alerts observed: 49 Level 12+ alerts displayed in the Security events view, including sample rules 255563 (level 10), 5710 (level 5), and 30306 (level 5) [confirm these are from your final instance].
+Alerts observed: 49 Level 12+ alerts displayed in the Security events view, including sample rules 255563 (level 10), 5710 (level 5), and 30306 (level 5) .
 
 FIM test: [Not configured / Configured and actual result]
 
